@@ -1,0 +1,26 @@
+class Solution {
+public:
+    bool searchMatrix(vector<vector<int>>& arr, int target) {
+        //method 1
+        int m=arr.size(),n=arr[0].size();
+        int i=0,j=n-1; // coloumn last tak jayega and row ko starting index dharo.
+        while(i<m && j>=0){
+            if(arr[i][j] > target) j--;
+            else if (arr[i][j] < target) i++;
+            else return true;
+        }
+        return false;
+    }
+};
+
+
+      //  method 2
+        int m=arr.size(),n=arr[0].size();
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(arr[i][j]==target) return true;
+            }
+        }
+        return false;
+    }
+};
