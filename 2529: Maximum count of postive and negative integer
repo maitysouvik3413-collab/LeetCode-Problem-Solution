@@ -1,0 +1,36 @@
+class Solution {
+public:
+    int maximumCount(vector<int>&arr){
+        //find first positive number
+        int n=arr.size();
+        int low=0,high=n-1;
+        int firstpos=n;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(arr[mid]>0){
+                firstpos=mid;
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
+        }
+        int pos=n-firstpos;
+        //find last negative number
+        low=0;
+        high=n-1;
+        int lastneg=-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(arr[mid]<0){
+                lastneg=mid;
+                low=mid+1;
+            }
+            else{
+                high=mid-1;
+            }
+        }
+        int neg=lastneg+1;
+        return max(pos,neg);
+    }
+}
