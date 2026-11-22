@@ -1,0 +1,27 @@
+class Solution {
+public:
+    ListNode* swapNodes(ListNode* head, int k) {
+        ListNode* temp = head;
+        int length = 0;
+
+        while (temp != NULL) {
+            length++;
+            temp = temp->next;
+        }
+
+        ListNode* a = head;
+        ListNode* b = head;
+
+        for (int i = 1; i < k; i++) {
+            a = a->next;
+        }
+
+        for (int i = 1; i < length-k+1; i++) {
+            b = b->next;
+        }
+
+        swap(a->val, b->val);
+
+        return head;
+    }
+};
