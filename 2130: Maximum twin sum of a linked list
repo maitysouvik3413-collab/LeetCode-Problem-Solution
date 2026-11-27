@@ -1,0 +1,33 @@
+
+class Solution {
+public:
+    int pairSum(ListNode* head){
+        // find middle
+        ListNode* slow=head;
+        ListNode* fast=head;
+        while(fast != NULL  && fast->next !=NULL){
+            slow=slow->next;
+            fast=fast->next->next;
+        }
+        // reverse second half
+        ListNode* prev=NULL;
+        ListNode* curr=slow;
+        while(curr !=NULL){
+            ListNode* fwd=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=fwd;
+        }
+        // find maximum twin sum
+        ListNode* a=head;
+        ListNode* b=prev;
+        int ans=0;
+
+        while(b !=NULL){
+            ans=max(ans,a->val+b->val);
+            a=a->next;
+            b=b->next;
+        }
+        return ans;
+    }
+};
