@@ -1,0 +1,49 @@
+class Solution {
+public:
+    int ans=0;
+
+    class triplet {
+    public:
+        long long max;
+        long long min;
+        long long sum;
+        bool isBST;
+
+        triplet(long long max,long long min,long long sum,bool isBST) {
+            this->max=max;
+            this->min=min;
+            this->sum=sum;
+            this->isBST=isBST;
+        }
+    };
+
+    triplet solve(TreeNode* root) {
+        if(root==NULL)
+            return {LLONG_MIN,LLONG_MAX,0,true};
+
+        triplet left=solve(root->left);
+        triplet right=solve(root->right);
+
+        if(left.isBST && right.isBST &&
+           root->val > left.max && root->val < right.min) {
+
+            long long sum=root->val+left.sum+right.sum;
+
+            ans=max(ans,(int)sum);
+
+            return {
+                max((long long)root->val,right.max),
+                min((long long)root->val,left.min),
+                sum,
+                true
+            };
+        }
+
+        return {LLONG_MAX,LLONG_MIN,0,false};
+    }
+
+    int maxSumBST(TreeNode* root) {
+        solve(root);
+        return ans;
+    }
+};
